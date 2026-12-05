@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Help — TrajMap{% endblock %}
+{% block content %}
+<h1>Help &amp; Tutorial</h1>
+
+<h2>Input formats</h2>
+<ul>
+    <li>Topology: <code>.gro</code>, <code>.pdb</code></li>
+    <li>Trajectory: <code>.xtc</code>, <code>.nc</code>, or <code>.pdb</code></li>
+    <li>Precomputed matrix: <code>.csv</code> (residue &times; frame)</li>
+</ul>
+
+<h2>Workflow</h2>
+<ol>
+    <li><strong>Preprocessing</strong>: convert trajectory + topology into an aligned PDB, then into a displacement matrix (CSV).</li>
+    <li><strong>Trajectory map</strong>: render the matrix as a heatmap.</li>
+    <li><strong>Shift graph</strong>: plot displacement of a single residue or region over time.</li>
+    <li><strong>Average / difference</strong>: combine two or more matrices for comparison.</li>
+</ol>
+
+<h2>Interpreting results</h2>
+<p>
+    <!-- Placeholder until the scientific interpretation text is supplied. -->
+    Each cell in the trajectory map represents the displacement (in Å) of a residue's
+    backbone center of mass relative to its position in the first frame. Warmer colors
+    indicate larger displacement.
+</p>
+
+<h2>Sample output</h2>
+<p><a href="/">Try the sample data on the landing page</a> to see a fully worked example.</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TrajMap{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container">
+            <a class="brand" href="/">TrajMap</a>
+            <a href="/analyze">Analyze</a>
+            <a href="/help">Help</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container site-footer">
+        <p>TrajMap webserver &mdash; MVP. No login, no tracking cookies.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

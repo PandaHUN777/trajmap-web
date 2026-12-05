@@ -1,0 +1,56 @@
+"""Session handling: a UUID cookie with no login, a directory on disk,
+and a JSON log of calls so a run can be repeated."""
+
+import json
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+from flask import session as flask_session
+
+from . import config
+
+
+def get_or_create_session_id() -> str:
+    sid = flask_session.get("sid")
+    if not sid:
+        sid = uuid.uuid4().hex
+        flask_session["sid"] = sid
+        flask_session.permanent = True
+    return sid
+
+
+def session_dir(session_id: str) -> Path:
+    d = config.SESSIONS_DIR / session_id
+    (d / "uploads").mkdir(parents=True, exist_ok=True)
+    (d / "results").mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def resolve_within_session(session_id: str, relative_path: str) -> Path:
+    """Turn "uploads/x.csv" or "results/<job>/y.csv" into an absolute path.
+    User input is never used as a path outside the session directory."""
+    base = session_dir(session_id).resolve()
+    candidate = (base / relative_path).resolve()
+    if base not in candidate.parents and candidate != base:
+        raise ValueError("Path is outside the session directory.")
+    return candidate
+
+
+def job_results_dir(session_id: str, job_id: str) -> Path:
+    d = session_dir(session_id) / "results" / job_id
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def append_log(session_id: str, entry: dict) -> None:
+    log_path = session_dir(session_id) / "session.json"
+    data = {"jobs": []}
+    if log_path.exists():
+        try:
+            data = json.loads(log_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            data = {"jobs": []}
+    entry = {**entry, "logged_at": datetime.now(timezone.utc).isoformat()}
+    data.setdefault("jobs", []).append(entry)
+    log_path.write_text(json.dumps(data, indent=2), encoding="utf-8")

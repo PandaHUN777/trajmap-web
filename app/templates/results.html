@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Results — TrajMap{% endblock %}
+{% block content %}
+<h1>Job {{ job_id }}</h1>
+
+{% if job is none %}
+<p>Job not found, or it does not belong to your session.</p>
+{% else %}
+<p>Function: <strong>{{ job.function }}</strong></p>
+<p id="status-line">Status: <strong id="status-value">{{ job.status }}</strong></p>
+
+<div id="result-area">
+    {% if job.status == "finished" and job.outputs and job.outputs.outputs %}
+        {% for filename in job.outputs.outputs %}
+            {% if filename.endswith(".png") %}
+                <img src="/api/results/files/{{ job.session_id }}/{{ job.id }}/{{ filename }}" alt="Result" class="result-image">
+            {% endif %}
+            <p><a href="/api/results/files/{{ job.session_id }}/{{ job.id }}/{{ filename }}" download>Download {{ filename }}</a></p>
+        {% endfor %}
+    {% elif job.status == "failed" %}
+        <p class="error">{{ job.error_message }}</p>
+    {% else %}
+        <p>Job is queued or running — this page will update automatically.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+const jobId = {{ job_id | tojson }};
+if (jobId) {
+    const poll = async () => {
+        const res = await fetch(`/api/jobs/${jobId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById("status-value").textContent = data.status;
+        if (data.status === "finished" || data.status === "failed") {
+            window.location.reload();
+        } else {
+            setTimeout(poll, 2000);
+        }
+    };
+    if (document.getElementById("status-value").textContent.trim() !== "finished") {
+        setTimeout(poll, 2000);
+    }
+}
+</script>
+{% endblock %}

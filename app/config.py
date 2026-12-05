@@ -1,0 +1,33 @@
+"""Paths, limits, and retention in one place, so they are easy to find and change."""
+
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+SESSIONS_DIR = DATA_DIR / "sessions"
+SAMPLE_DIR = DATA_DIR / "sample"
+DB_PATH = DATA_DIR / "trajmap.db"
+
+# No login. The session cookie carries only an unguessable id.
+SECRET_KEY = os.environ.get("TRAJMAP_SECRET_KEY", "dev-only-change-me")
+
+MAX_CONTENT_LENGTH = 5 * 1024 * 1024 * 1024  # 5 GB, single request, no chunked upload
+ALLOWED_UPLOAD_EXTENSIONS = {"pdb", "gro", "xtc", "nc", "csv"}
+
+SESSION_RETENTION_DAYS = int(os.environ.get("TRAJMAP_RETENTION_DAYS", "7"))  # pending confirmation
+JOB_TIMEOUT_SECONDS = int(os.environ.get("TRAJMAP_JOB_TIMEOUT", str(30 * 60)))  # pending confirmation
+
+WORKER_POLL_INTERVAL_SECONDS = 2
+
+# Public cmap codes. turbo (6) and the joke map (666) are left out.
+ALLOWED_CMAP_CODES = {0, 1, 2, 3, 4, 5}
+ALLOWED_GRAPH_COLORS = {"black", "blue", "red", "green", "orange", "purple", "gray"}
+
+MATRIX_MAX_DIM = 10_000  # reject an oversized CSV
+
+
+def ensure_directories() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
+    SAMPLE_DIR.mkdir(parents=True, exist_ok=True)

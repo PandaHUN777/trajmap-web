@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}TrajMap — MD trajectory visualization{% endblock %}
+{% block content %}
+<h1>TrajMap</h1>
+<p>
+    TrajMap visualizes residue displacement over a molecular dynamics trajectory.
+    Upload your topology and trajectory, run the analysis, and download the results.
+    No login or registration required.
+</p>
+
+<p><a class="button" href="/analyze">Start an analysis</a></p>
+
+<h2>Try it with sample data</h2>
+<p>Load a bundled example dataset and see a trajectory map immediately.</p>
+<button id="sample-btn" class="button">Try sample data</button>
+<p id="sample-status"></p>
+
+<h2>License</h2>
+<!-- Placeholder until the license text is chosen. -->
+<p>TrajMap is distributed under an open license for non-commercial use (license text to be finalized).</p>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("sample-btn").addEventListener("click", async () => {
+    const status = document.getElementById("sample-status");
+    status.textContent = "Loading sample data...";
+    try {
+        const res = await fetch("/api/sample", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) { status.textContent = data.error || "Error loading sample data."; return; }
+        window.location.href = `/results/${data.job_id}`;
+    } catch (e) {
+        status.textContent = "Network error.";
+    }
+});
+</script>
+{% endblock %}
