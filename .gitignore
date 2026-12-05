@@ -23,3 +23,6 @@ github-reb-link.txt
 TrajMap.py-webserver.txt
 zahtjevi-za-webservere-od-casopisa.txt
 .cursor/
+vendor/trajmap/test_data/
+vendor/trajmap/test_outputs/
+traj2pdb_output.pdb
