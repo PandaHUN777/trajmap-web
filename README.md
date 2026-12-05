@@ -6,9 +6,20 @@ This is a development version.
 
 ## Run
 
+Python 3.12.
+
+`python run.py` keeps the terminal busy, so the worker goes in a second window.
+
+Terminal 1:
+
 ```powershell
 pip install -r requirements.txt
 python run.py
+```
+
+Terminal 2:
+
+```powershell
 python -m app.worker
 ```
 
