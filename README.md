@@ -13,13 +13,16 @@ Python 3.12.
 Terminal 1:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python run.py
 ```
 
-Terminal 2:
+Terminal 2, after activating `.venv` in that window too:
 
 ```powershell
+.\.venv\Scripts\Activate.ps1
 python -m app.worker
 ```
 
