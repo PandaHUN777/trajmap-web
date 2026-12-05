@@ -4,6 +4,19 @@ Web interface for [TrajMap](https://github.com/matkozic/TrajMap), Matej Kožić'
 
 This is a development version.
 
+## Run
+
+```powershell
+pip install -r requirements.txt
+python run.py
+python -m app.worker
+```
+
+Without the worker, jobs stay queued. The app is at http://127.0.0.1:5000.
+
 ## Tests
 
-pytest 
+```powershell
+pip install -r requirements-dev.txt
+pytest
+```

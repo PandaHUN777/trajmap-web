@@ -14,6 +14,7 @@ def _load_core(monkeypatch, tmp_path):
     monkeypatch.setenv("MPLBACKEND", "Agg")
     monkeypatch.setitem(sys.modules, "mdtraj", types.ModuleType("mdtraj"))
     monkeypatch.syspath_prepend(str(CORE_DIR))
+    monkeypatch.delitem(sys.modules, "TM_CORE", raising=False)
     import TM_CORE
 
     return TM_CORE
